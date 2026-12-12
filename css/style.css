@@ -1,0 +1,326 @@
+/* ---------- Palette and font ---------- */
+
+:root {
+  --orange: #ef863d;
+  --orange-light: #f49030;
+  --orange-dark: #c9641d;
+  --cream: #f3f0ee;
+  --slate: #3c3f4c;
+  --ink: #35364a;
+
+  --line: rgba(53, 54, 74, 0.12);
+  --max-width: 56rem;
+  --font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Smooth scrolling when clicking the tabs (skipped if the visitor's system has reduced motion turned on) */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Top banner ---------- */
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(243, 240, 238, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: var(--max-width);
+  height: 4rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--orange);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--slate);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--ink);
+  border-bottom-color: var(--orange);
+}
+
+.proposal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--orange);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.proposal-link svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.proposal-link:hover,
+.proposal-link:focus-visible {
+  color: var(--orange-light);
+}
+
+.proposal-link:hover span,
+.proposal-link:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Page and title ---------- */
+
+.page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.hero {
+  margin-bottom: 2.5rem;
+}
+
+.title {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--orange);
+}
+
+.title-rest {
+  color: var(--orange-dark);
+}
+
+.title u {
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.12em;
+}
+
+.subtitle {
+  max-width: 42rem;
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--slate);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* ---------- Sections ---------- */
+
+/* Keeps tab targets from hiding under the sticky banner */
+[id] {
+  scroll-margin-top: 6rem;
+}
+
+.section {
+  margin-bottom: 5rem;
+}
+
+.section h2 {
+  margin: 0 0 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--orange-dark);
+}
+
+.prose {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: var(--slate);
+}
+
+.prose p {
+  margin: 0 0 1.25rem;
+}
+
+.prose ul {
+  margin: 0 0 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.prose li {
+  margin-bottom: 0.5rem;
+  padding-left: 0.25rem;
+}
+
+.prose li::marker {
+  color: var(--orange);
+}
+
+/* ---------- Timeline ---------- */
+
+.timeline {
+  margin: 0;
+}
+
+.timeline-row {
+  display: flex;
+  gap: 1rem;
+  padding: 0.25rem 0;
+}
+
+.timeline-row dt {
+  flex: 0 0 10rem;
+  font-weight: 700;
+  color: var(--orange-dark);
+}
+
+.timeline-row dd {
+  margin: 0;
+}
+
+/* ---------- Organizers ---------- */
+
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.5rem 1rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.person {
+  width: 12.25rem;
+  text-align: center;
+}
+
+.avatar {
+  display: block;
+  width: 7.5rem;
+  height: 7.5rem;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.person h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--orange);
+}
+
+.person h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.person h3 a:hover,
+.person h3 a:focus-visible {
+  color: var(--orange-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.person p {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--slate);
+  opacity: 0.8;
+}
+/* On narrow screens, the tabs move to a second row and scroll sideways. */
+@media (max-width: 860px) {
+  .nav-inner {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+    height: auto;
+    padding-top: 0.75rem;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    gap: 1.5rem;
+    padding: 0.25rem 0 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  [id] {
+    scroll-margin-top: 7.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .timeline-row {
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 0;
+  }
+
+  .timeline-row dt {
+    flex-basis: auto;
+  }
+
+  .people {
+    gap: 2rem 1.5rem;
+  }
+
+  .person {
+    width: 9.5rem;
+  }
+}
