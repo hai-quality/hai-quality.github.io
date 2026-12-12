@@ -1,0 +1,353 @@
+/* ---------- Palette (orange and yellow from the logo) and fonts ---------- */
+:root {
+  --orange: #ffae68;        /* logo background */
+  --orange-deep: #f89c52;   /* the "free zone" around the court */
+  --navy: #2a3a66;          /* 6.1:1 on orange, 10.9:1 on cream */
+  --yellow: #fff67a;        /* logo burst */
+  --cream: #feffe5;
+  --ink: #12141c;            /* outlines and hard shadows */
+  --paper: #fffdf4;          /* page background */
+
+  --display: "Dela Gothic One", "Arial Black", sans-serif;
+  --body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --nav-h: 3.5rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--body);
+  color: var(--navy);
+  background: var(--paper);
+  font-weight: 500;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Leave room for the fixed nav when jumping to a section */
+[id] { scroll-margin-top: calc(var(--nav-h) + 1rem); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.nowrap { white-space: nowrap; }
+.wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.25rem; }
+
+/* =========================================================
+   NAV BAR: hidden on the landing screen, slides in after it
+   ========================================================= */
+.site-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  background: var(--navy);
+  color: var(--cream);
+  transform: translateY(-100%);
+  transition: transform 0.25s ease;
+}
+.site-nav.is-visible,
+.site-nav:focus-within { transform: none; }
+
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  max-width: 72rem; height: var(--nav-h); margin: 0 auto; padding: 0 1.25rem;
+}
+.brand {
+  font-family: var(--display); font-size: 1.35rem; color: var(--yellow);
+  text-decoration: none; letter-spacing: 0.02em;
+}
+.nav-links { display: flex; gap: 1.75rem; }
+.nav-links a {
+  color: var(--cream); text-decoration: none; font-weight: 700; font-size: 0.9rem;
+  padding: 0.25rem 0; border-bottom: 3px solid transparent;
+}
+.nav-links a:hover, .nav-links a:focus-visible { border-bottom-color: var(--yellow); }
+
+.nav-toggle {
+  display: none; background: none; border: 0; padding: 0.5rem; cursor: pointer;
+  width: 2.75rem; height: 2.75rem;
+}
+.nav-toggle .bars,
+.nav-toggle .bars::before,
+.nav-toggle .bars::after {
+  display: block; position: relative; width: 1.5rem; height: 3px; background: var(--cream);
+  border-radius: 2px; margin: 0 auto;
+}
+.nav-toggle .bars::before, .nav-toggle .bars::after { content: ""; position: absolute; left: 0; }
+.nav-toggle .bars::before { top: -7px; }
+.nav-toggle .bars::after { top: 7px; }
+
+@media (max-width: 760px) {
+  .nav-toggle { display: block; }
+  .nav-links {
+    display: none;
+    position: absolute; top: var(--nav-h); left: 0; right: 0;
+    flex-direction: column; gap: 0;
+    background: var(--navy); padding: 0.5rem 1.25rem 1rem;
+    border-bottom: 3px solid var(--yellow);
+  }
+  .nav-links a { padding: 0.75rem 0; border-bottom: 1px solid rgba(254, 255, 229, 0.15); }
+  .site-nav.menu-open .nav-links { display: flex; }
+}
+
+/* =========================================================
+   1. LANDING: always exactly one screen tall
+   ========================================================= */
+.hero {
+  min-height: 100vh;          /* fallback for older browsers */
+  min-height: 100svh;         /* phones: ignores the collapsing address bar */
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(0.75rem, 3vh, 2rem);
+  padding: 2rem 1.25rem;
+  background: var(--orange);
+  text-align: center;
+}
+.eyebrow {
+  margin: 0;
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em;
+  font-size: clamp(0.8rem, 1.6vw, 1.05rem);
+}
+/* Logo grows with the screen but never taller than ~50% of it */
+.logo {
+  display: block;
+  width: min(96vw, 1000px, calc(50svh * 5280 / 1825));
+  aspect-ratio: 5280 / 1825;
+  height: auto;
+}
+
+.hero-title { margin: 0; font-weight: 600; line-height: 1.3; }
+/* both lines stay on one line each; font size shrinks with narrow screens */
+.hero-line1 {
+  display: block; white-space: nowrap;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  font-size: min(1.3rem, 3.2vw);
+}
+.hero-line2 {
+  display: block; white-space: nowrap; margin-top: 0.1em;
+  font-variant-caps: small-caps; font-weight: 700; letter-spacing: 0.03em;
+  font-size: min(2.1rem, 5.6vw);
+}
+.hero-line2 .cap { font-size: 1.18em; }
+
+/* =========================================================
+   3. ABOUT
+   ========================================================= */
+.about { padding: clamp(3rem, 8vw, 6rem) 0; }
+.about-title {
+  margin: 0 auto 1.5rem; max-width: 26ch; text-align: center;
+  font-size: clamp(1.5rem, 3.6vw, 2.4rem); line-height: 1.25; font-weight: 800;
+}
+.about-title em {
+  font-style: normal;
+  background: linear-gradient(transparent 55%, var(--yellow) 55%);
+}
+.lede { max-width: 65ch; margin: 0 auto; text-align: center; font-size: 1.05rem; }
+
+.proposal-link { margin: clamp(1.75rem, 4vw, 2.5rem) 0 0; text-align: center; font-size: 1.3rem; font-weight: 800; }
+.proposal-link a {
+  color: var(--navy);
+  text-decoration: underline; text-decoration-color: var(--orange);
+  text-decoration-thickness: 4px; text-underline-offset: 5px;
+}
+.proposal-link a:hover, .proposal-link a:focus-visible { text-decoration-color: var(--navy); }
+
+.themes {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+}
+.theme {
+  padding: 1.75rem 1.75rem 2rem;
+  border: 3px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.theme-1 { background: var(--yellow); }
+.theme-2 { background: var(--orange); }
+.theme-label {
+  margin: 0; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+}
+.theme h3 { margin: 0.25rem 0 0.75rem; font-family: var(--display); font-weight: 400; font-size: 1.6rem; line-height: 1.2; }
+.theme p:last-child { margin: 0; }
+
+@media (max-width: 700px) {
+  .themes { grid-template-columns: 1fr; gap: 1.75rem; }
+}
+
+/* =========================================================
+   4. CALL FOR PAPERS: background turns navy here
+   ========================================================= */
+.cfp-section {
+  padding: clamp(3rem, 8vw, 6rem) 0;
+  /* comic-style screentone: light dots on navy */
+  background:
+    radial-gradient(circle, rgba(254, 255, 229, 0.16) 1.6px, transparent 2px) 0 0 / 11px 11px,
+    var(--navy);
+}
+.cfp-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 2rem; align-items: start;
+  max-width: 72rem;
+}
+.cfp-card { background: var(--orange); color: var(--ink); }
+.cfp-head {
+  margin: 0; padding: 0.8rem 1rem; text-align: center;
+  background: var(--cream); color: var(--navy);
+  font-family: var(--display); font-weight: 400; font-size: clamp(1.4rem, 3vw, 2rem);
+  border-bottom: 3px solid var(--navy);
+}
+.cfp-body { padding: 1.5rem clamp(1.25rem, 3vw, 2.25rem) 2rem; }
+.cfp-body ul { padding-left: 1.25rem; }
+.cfp-body li { margin-bottom: 0.4rem; }
+.cfp-body li::marker { color: var(--navy); }
+
+.callouts { position: sticky; top: calc(var(--nav-h) + 1.5rem); display: grid; gap: 1.75rem; }
+.callout { padding: 1.4rem 1.5rem; border: 3px solid var(--ink); color: var(--ink); }
+.callout h2 { margin: 0 0 0.75rem; font-family: var(--display); font-weight: 400; font-size: 1.35rem; }
+.callout-dates { background: var(--yellow); box-shadow: 7px 7px 0 var(--orange); }
+.callout-dates dl { margin: 0; display: grid; gap: 0.75rem; }
+.callout-dates dt { font-weight: 800; }
+.callout-dates dd { margin: 0; font-size: 0.9rem; }
+.callout .small { margin: 1rem 0 0; font-size: 0.8rem; }
+.button {
+  display: block; padding: 0.9rem 1rem; text-align: center;
+  background: var(--orange); color: var(--ink); text-decoration: none;
+  font-family: var(--display); font-size: 1.2rem;
+  border: 3px solid var(--ink); box-shadow: 7px 7px 0 var(--yellow);
+}
+.button:hover, .button:focus-visible { background: var(--cream); }
+
+/* Narrower screens: dates and submit button go below the CFP text */
+@media (max-width: 900px) {
+  .cfp-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+  .callouts { position: static; }
+}
+
+/* =========================================================
+   5. PROGRAM + TEAM: one volleyball court, split by the net
+   ========================================================= */
+.court-section { padding: clamp(4rem, 9vw, 7rem) clamp(1.5rem, 5vw, 3rem) clamp(2.5rem, 4.5vw, 3.5rem); overflow-x: clip; }
+.court {
+  --net-h: clamp(56px, 9vw, 96px);
+  max-width: 62rem; margin: 0 auto;
+  background: var(--orange);
+  border: 5px solid var(--cream);                         /* boundary line */
+  box-shadow: 0 0 0 clamp(14px, 3vw, 34px) var(--orange-deep); /* free zone around it */
+}
+.court-half { position: relative; padding: clamp(1.25rem, 4vw, 2.75rem); }
+.court-top { padding-bottom: calc(var(--net-h) + 3rem); }
+.court-bottom { border-top: 5px solid var(--cream); padding-top: 2.5rem; } /* centre line */
+
+.court-heading {
+  margin: 0; font-family: var(--display); font-weight: 400;
+  font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.1;
+}
+
+/* ----- The net: a mesh tilted toward you with CSS 3D, so the top edge looks wider ----- */
+.net { position: relative; height: 0; z-index: 2; }
+.net-mesh {
+  position: absolute; bottom: 0; left: -3%; right: -3%; height: var(--net-h);
+  transform: perspective(600px) rotateX(-30deg);
+  transform-origin: bottom center;
+  background:
+    repeating-linear-gradient(90deg, rgba(42, 58, 102, 0.85) 0 1.5px, transparent 1.5px 14px),
+    repeating-linear-gradient(0deg, rgba(42, 58, 102, 0.85) 0 1.5px, transparent 1.5px 14px),
+    rgba(254, 255, 229, 0.12);
+  border-top: 9px solid var(--cream);   /* top tape */
+  border-bottom: 3px solid var(--cream);/* bottom cord */
+}
+/* posts */
+.net-mesh::before, .net-mesh::after {
+  content: ""; position: absolute; top: -16px; bottom: -6px; width: 9px;
+  background: var(--navy); border-radius: 3px;
+}
+.net-mesh::before { left: -9px; }
+.net-mesh::after { right: -9px; }
+
+/* ----- Program blocks: width follows minutes (height on phones) ----- */
+.session {
+  display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0.75rem 1.5rem;
+  margin-top: 2rem;
+}
+.session-label h3 { margin: 0; font-size: 1.05rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+.session-label p { margin: 0.2rem 0 0; font-size: 0.8rem; line-height: 1.4; }
+
+.blocks {
+  display: flex; align-self: start; margin: 0; padding: 0; list-style: none;
+  border: 3px solid var(--navy); background: var(--cream);
+}
+.block {
+  flex: var(--min) 1 0; min-width: 5.75rem; min-height: 4.25rem;
+  padding: 0.55rem 0.6rem;
+  font-size: 0.82rem; line-height: 1.25; hyphens: auto;
+}
+.block strong { font-weight: 800; }
+.block-note { display: block; margin-top: 0.3rem; font-weight: 500; font-size: 0.78rem; line-height: 1.35; }
+.block + .block { border-left: 3px solid var(--navy); }
+.block:nth-child(even) { background: var(--yellow); }
+
+.program-break {
+  display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: baseline;
+  margin: 1.75rem 0 0 calc(12rem + 1.5rem);
+  padding: 0.5rem 0.75rem; border: 2px dashed var(--navy); font-size: 0.85rem;
+}
+
+/* Phones: each session becomes a vertical stack */
+@media (max-width: 700px) {
+  .session { grid-template-columns: 1fr; }
+  .blocks { flex-direction: column; }
+  .block { flex: none; min-width: 0; min-height: calc(1.75rem + var(--min) * 1.6px); }
+  .block + .block { border-left: 0; border-top: 3px solid var(--navy); }
+  .program-break { margin-left: 0; }
+}
+
+/* ----- Players (organizers): 3 in the front row, 4 in the back ----- */
+.players {
+  list-style: none; margin: 1.25rem 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(24, 1fr); gap: 1.5rem 0.5rem;
+}
+.player { grid-row: 2; grid-column: span 6; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.15rem; }
+/* front row: change the start columns to move Hita / Jessica in or out */
+.player:nth-child(1) { grid-row: 1; grid-column: 4 / span 6; }
+.player:nth-child(2) { grid-row: 1; grid-column: 10 / span 6; }
+.player:nth-child(3) { grid-row: 1; grid-column: 16 / span 6; }
+.player img {
+  width: clamp(88px, 14vw, 150px); aspect-ratio: 1; object-fit: cover; border-radius: 50%;
+  border: 5px solid var(--cream); box-shadow: 0 0 0 3px var(--navy);
+  margin-bottom: 0.5rem; background: var(--cream);
+}
+.player a { color: var(--navy); font-weight: 800; text-decoration: none; line-height: 1.3; }
+.player a:hover, .player a:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; }
+.player span { font-size: 0.8rem; line-height: 1.35; }
+
+@media (max-width: 560px) {
+  .players { grid-template-columns: repeat(6, 1fr); gap: 1.25rem 0.5rem; }
+  .player:nth-child(n) { grid-row: auto; grid-column: span 3; }
+  .player:nth-child(-n+3) { grid-column: span 2; }
+  .player a { font-size: 0.9rem; }
+  .player img { width: 80px; }
+}
+
+/* =========================================================
+   6. CONTACT + FOOTER
+   ========================================================= */
+.contact { padding: clamp(1.5rem, 3.5vw, 2.5rem) 0 clamp(3rem, 7vw, 5rem); text-align: center; }
+.contact p { max-width: 46rem; margin: 0 auto; line-height: 1.8; }
+.contact h2 { margin: 0 0 0.5rem; font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.contact .footnote { margin-top: 2.25rem; font-size: 0.75rem; line-height: 1.5; opacity: 0.85; }
+.contact .footnote a { font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 2px; }
+.contact a {
+  color: var(--navy); font-weight: 800;
+  text-decoration: underline; text-decoration-color: var(--orange);
+  text-decoration-thickness: 4px; text-underline-offset: 4px;
+}
+.site-footer {
+  background: var(--navy); color: var(--cream); text-align: center;
+  padding: 1.25rem; font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav { transition: none; }
+}

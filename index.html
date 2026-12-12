@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HAI-Q @ CHI 2027</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/hai-q_favicon.svg">
+
+  <!-- Fonts: Dela Gothic One for display headings, Archivo for everything else -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ NAV BAR ============
+       Hidden on the landing screen, slides in once you scroll past it. -->
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <div class="nav-inner">
+      <a class="brand" href="#top">HAI-Q</a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Menu</span>
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#call-for-papers">Call for Papers</a>
+        <a href="#dates">Dates</a>
+        <a href="#program">Program</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ 1. LANDING ============ -->
+  <header class="hero" id="top">
+    <p class="eyebrow">CHI 2027 Workshop &middot; Pittsburgh</p>
+
+    <!-- Logo: a copy of assets/img/hai-q_logo_nobg.svg cropped to the artwork -->
+    <img class="logo" src="assets/img/hai-q_logo_web.svg" alt="HAI-Q">
+
+    <!-- Line 2 is in small caps: lowercase letters show as small capitals,
+         and the H, A, I, Q spans are full-size capitals, a bit larger. -->
+    <h1 class="hero-title" aria-label="Rethinking Constructs and Measures of Human-AI Interaction Quality">
+      <span class="hero-line1">Rethinking Constructs and Measures of</span>
+      <span class="hero-line2"><span class="cap">H</span>uman-<span class="cap">A</span>i <span class="cap">I</span>nteraction <span class="cap">Q</span>uality</span>
+    </h1>
+  </header>
+
+  <main>
+
+    <!-- ============ 3. ABOUT ============ -->
+    <section class="about" id="about">
+      <div class="wrap">
+        <h2 class="about-title">We know what makes a “bad” <span class="nowrap">human-AI</span> interaction. <em>What makes a good one?</em></h2>
+        <p class="lede">
+          Is a good interaction one where every fact is accurate? One where you can appropriately accept or reject the AI’s suggestions?
+          These properties matter, but they don’t fully capture what makes an interaction good. HAI-Q brings together researchers,
+          designers, and practitioners from HCI and AI to develop richer ways of understanding and evaluating “good” human-AI interactions,
+          taking the interaction itself as the unit of evaluation.
+        </p>
+
+        <p class="proposal-link"><a href="Evaluating_Human_AI_Interactions.pdf" target="_blank" rel="noopener">Read Our Proposal</a></p>
+
+        <div class="themes">
+          <article class="theme theme-1">
+            <p class="theme-label">Theme 1</p>
+            <h3>What to measure?</h3>
+            <p>How should we conceptualize “good” human-AI interactions, and where do these conceptualizations converge, diverge, or come into tension across contexts, stakeholders, levels of analysis, and timescales?</p>
+          </article>
+          <article class="theme theme-2">
+            <p class="theme-label">Theme 2</p>
+            <h3>How to measure?</h3>
+            <p>How should we translate different conceptualizations of “good” human-AI interactions into measures, and what methodological challenges and tradeoffs arise in doing so?</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. CALL FOR PAPERS ============ -->
+    <section class="cfp-section" id="call-for-papers">
+      <div class="wrap cfp-grid">
+
+        <article class="cfp-card">
+          <h2 class="cfp-head">Call for Papers</h2>
+          <div class="cfp-body">
+            <p>The CHI community has introduced myriad evaluations of human-AI interactions. There is precedent for defining a “bad” human-AI interaction (i.e., one that causes harm to the user). What makes a human-AI interaction “good” is less obvious.</p>
+            <p>Join us at the first CHI workshop on Rethinking Constructs and Measures of Human-AI Interaction Quality (HAI-Q). We welcome position papers, works-in-progress, and case studies of up to 4 pages on topics including but not limited to:</p>
+            <ul>
+              <li>Conceptual frameworks and measures of good HAI.</li>
+              <li>Reviews of theories of interaction quality from HCI, psychology, and the social sciences.</li>
+              <li>Critiques of existing constructs, such as satisfaction, trust, and reliance, and the notions of “good” they encode.</li>
+              <li>Critiques of the validity or robustness of current measurements.</li>
+              <li>Guidance and open questions in evaluation methods (e.g., validating measures without ground truth, longitudinal studies, LLM-as-a-judge, user simulation).</li>
+              <li>Creative and innovative ways to collect interaction data or make use of existing data.</li>
+              <li>Constructs and measures across different usage contexts, scales, and user populations and models.</li>
+              <li>Instantiations of good human-AI interaction in a domain you care about, such as education, health, creative work, or scientific research.</li>
+              <li>Experience reports from evaluating human-AI interactions in real-world deployments, including industry settings.</li>
+              <li>Case studies from deploying new measurements in practice, or post-mortems of failed measurements.</li>
+            </ul>
+            <p>At the workshop, you will see and be a part of 1-minute lightning talks, small-group discussions, and (optional) poster sessions. We can’t wait to see you there!</p>
+          </div>
+        </article>
+
+        <!-- Dates box and submit button, separate from the CFP card -->
+        <aside class="callouts">
+          <section class="callout callout-dates" id="dates">
+            <h2>Important dates</h2>
+            <dl>
+              <div><dt>Feb 11, 2027</dt><dd>Submission deadline</dd></div>
+              <div><dt>Feb 25, 2027</dt><dd>Decision notification</dd></div>
+              <div><dt>May 10–14, 2027</dt><dd>Workshop @ CHI 2027, Pittsburgh (exact date TBA)</dd></div>
+            </dl>
+            <p class="small">All deadlines are Anywhere on Earth (AoE).</p>
+          </section>
+
+          <!-- PLACEHOLDER: replace # with the real submission link -->
+          <a class="button" href="#">Paper submission link coming soon!</a>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ============ 5. PROGRAM + TEAM (the court) ============
+         Program blocks are generated from the PROGRAM list in the script at the bottom of this page. -->
+    <section class="court-section" aria-label="Program and organizing team">
+      <div class="court">
+
+        <div class="court-half court-top" id="program">
+          <h2 class="court-heading">Program</h2>
+          <div class="program" id="program-list"><!-- filled by script --></div>
+        </div>
+
+        <div class="net" aria-hidden="true">
+          <div class="net-mesh"></div>
+        </div>
+
+        <div class="court-half court-bottom" id="team">
+          <h2 class="court-heading">Our Team</h2>
+          <ul class="players">
+            <li class="player">
+              <img src="assets/organizers/hita-kambhamettu.jpg" alt="">
+              <a href="https://hita-k.github.io/" target="_blank" rel="noopener noreferrer">Hita Kambhamettu</a>
+              <span>University of Pennsylvania</span>
+            </li>
+            <li class="player">
+              <img src="assets/organizers/katelyn-mei.jpg" alt="">
+              <a href="https://www.katelynmei.com" target="_blank" rel="noopener noreferrer">Katelyn X. Mei</a>
+              <span>University of Washington</span>
+            </li>
+            <li class="player">
+              <img src="assets/organizers/jessica-bo.jpg" alt="">
+              <a href="https://jessica-bo.github.io/" target="_blank" rel="noopener noreferrer">Jessica Y. Bo</a>
+              <span>University of Toronto</span>
+            </li>
+            <li class="player row-break">
+              <img src="assets/organizers/tae-soo-kim.jpg" alt="">
+              <a href="https://taesookim.com/" target="_blank" rel="noopener noreferrer">Tae Soo Kim</a>
+              <span>KAIST</span>
+            </li>
+            <li class="player">
+              <img src="assets/organizers/sunnie-kim.jpg" alt="">
+              <a href="https://sunniesuhyoung.github.io/" target="_blank" rel="noopener noreferrer">Sunnie S. Y. Kim</a>
+              <span>Microsoft Research</span>
+            </li>
+            <li class="player">
+              <img src="assets/organizers/sherry-wu.jpg" alt="">
+              <a href="https://www.cs.cmu.edu/~sherryw/" target="_blank" rel="noopener noreferrer">Sherry Tongshuang Wu</a>
+              <span>Carnegie Mellon University</span>
+            </li>
+            <li class="player">
+              <img src="assets/organizers/jenn-wortman-vaughan.jpg" alt="">
+              <a href="https://www.jennwv.com/" target="_blank" rel="noopener noreferrer">Jennifer Wortman Vaughan</a>
+              <span>Microsoft Research</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ 6. CONTACT ============ -->
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <h2>Questions?</h2>
+        <p>Please email Hita (<a href="mailto:hitakam@engineering.upenn.edu">hitakam@engineering.upenn.edu</a>),
+          Katelyn (<a href="mailto:kmei@uw.edu">kmei@uw.edu</a>),
+          and Jessica (<a href="mailto:jessica.bo@mail.utoronto.ca">jessica.bo@mail.utoronto.ca</a>)</p>
+        <p class="footnote">Why the volleyball theme? Our design takes inspiration from the volleyball anime
+          <a href="https://en.wikipedia.org/wiki/Haikyu!!" target="_blank" rel="noopener noreferrer">Haikyu!!</a>, which sounds just like HAI-Q.<br> The workshop logo is designed and created by Jessica Bo. </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">HAI-Q @ CHI 2027 &middot; Pittsburgh</footer>
+
+  <script>
+    // ---------- Program data: edit here ----------
+    // "min" isn't shown; it only sets how wide each block is (how tall on phones).
+    // "rest" is optional: shown after the bold title, in regular weight.
+    // "note" is optional: a short description shown under the title.
+    const PROGRAM = [
+      {
+        session: "Session 1",
+        theme: "What do existing HAI measures capture, and what do they miss?",
+        blocks: [
+          { title: "Welcome & icebreakers", min: 15 },
+          { title: "Lightning talks", rest: "with Theme 1 papers", min: 15 },
+          { title: "Small-group activity", min: 45,
+            note: "Discuss and critique both familiar and new measures of “good” HAI." },
+          { title: "Debrief", min: 10 }
+        ]
+      },
+      { break: true, title: "Break · optional poster session", desc: "Participants with accepted papers are encouraged to present a poster." },
+      {
+        session: "Session 2",
+        theme: "How can “good” HAI be measured?",
+        blocks: [
+          { title: "Lightning talks", rest: "with Theme 2 papers", min: 15 },
+          { title: "Small-group activity", min: 45,
+            note: "Identify feasibility and tradeoffs of implementing “good” HAI measures across interaction contexts." },
+          { title: "Cross-group sharing and synthesis", min: 20 },
+          { title: "Closing debrief", min: 10 }
+        ]
+      }
+    ];
+
+    // ---------- Build the program blocks ----------
+    const list = document.getElementById("program-list");
+    PROGRAM.forEach(s => {
+      if (s.break) {
+        const b = document.createElement("div");
+        b.className = "program-break";
+        b.innerHTML = `<strong>${s.title}</strong><span>${s.desc}</span>`;
+        list.appendChild(b);
+        return;
+      }
+      const row = document.createElement("div");
+      row.className = "session";
+      row.innerHTML = `
+        <div class="session-label">
+          <h3>${s.session}</h3>
+          <p>${s.theme}</p>
+        </div>
+        <ol class="blocks"></ol>`;
+      const blocks = row.querySelector(".blocks");
+      s.blocks.forEach(b => {
+        const el = document.createElement("li");
+        el.className = "block";
+        el.style.setProperty("--min", b.min);
+        el.innerHTML = `<strong>${b.title}</strong>` + (b.rest ? ` ${b.rest}` : "")
+                     + (b.note ? `<span class="block-note">${b.note}</span>` : "");
+        blocks.appendChild(el);
+      });
+      list.appendChild(row);
+    });
+
+    // ---------- Nav: show once the landing screen is scrolled past ----------
+    const nav = document.getElementById("site-nav");
+    const hero = document.querySelector(".hero");
+    new IntersectionObserver(([entry]) => {
+      nav.classList.toggle("is-visible", !entry.isIntersecting);
+    }, { threshold: 0.05 }).observe(hero);
+
+    // ---------- Nav: phone menu ----------
+    const toggle = document.getElementById("nav-toggle");
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!open));
+      nav.classList.toggle("menu-open", !open);
+    });
+    document.querySelectorAll("#nav-links a").forEach(a => a.addEventListener("click", () => {
+      toggle.setAttribute("aria-expanded", "false");
+      nav.classList.remove("menu-open");
+    }));
+  </script>
+</body>
+</html>
