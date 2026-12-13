@@ -37,7 +37,7 @@
 
   <!-- ============ 1. LANDING ============ -->
   <header class="hero" id="top">
-    <p class="eyebrow">CHI 2027 Workshop &middot; Pittsburgh</p>
+    <p class="eyebrow">CHI 2027 Workshop &middot; Pittsburgh, PA</p>
 
     <!-- Logo: a copy of assets/img/hai-q_logo_nobg.svg cropped to the artwork -->
     <img class="logo" src="assets/img/hai-q_logo_web.svg" alt="HAI-Q">
@@ -55,10 +55,15 @@
     <!-- ============ 3. ABOUT ============ -->
     <section class="about" id="about">
       <div class="wrap">
-        <h2 class="about-title">We know what makes a “bad” <span class="nowrap">human-AI</span> interaction.<br> <em>What makes a “good” one?</em></h2>
+        <h2 class="about-title" aria-label="We know what makes a “bad” human-AI interaction. But what makes a “good” one? And how should we measure it?">
+          <span class="typing-content" aria-hidden="true">We know what makes a “bad” <span class="nowrap">human-AI</span> interaction.<br> <em>But what makes a “good” one?</em><br> <em>And how should we measure it?</em></span>
+        </h2>
         <p class="lede">
           Is a good interaction one where every fact is accurate? One where you can appropriately accept or reject the AI’s suggestions?
-          These properties matter, but they don’t fully capture what makes an interaction good. HAI-Q brings together researchers,
+          These properties matter, but they don’t fully capture what makes an interaction good.
+        </p>
+        <p class="lede">
+          HAI-Q brings together researchers,
           designers, and practitioners from HCI and AI to develop richer ways of understanding and evaluating “good” human-AI interactions,
           taking the interaction itself as the unit of evaluation.
         </p>
@@ -66,15 +71,23 @@
         <p class="proposal-link"><a href="Evaluating_Human_AI_Interactions.pdf" target="_blank" rel="noopener">Read Our Proposal</a></p>
 
         <div class="themes">
-          <article class="theme theme-1">
+          <article class="theme theme-1" tabindex="0" aria-labelledby="theme-1-title">
             <p class="theme-label">Theme 1</p>
-            <h3>What to measure?</h3>
-            <p>How should we conceptualize “good” human-AI interactions, and where do these conceptualizations converge, diverge, or come into tension across contexts, stakeholders, levels of analysis, and timescales?</p>
+            <h3 id="theme-1-title">What to measure?</h3>
+            <div class="theme-copy">
+              <p class="theme-summary">How should we conceptualize “good” human-AI interactions, and where do these conceptualizations converge, diverge, or come into tension across contexts, stakeholders, levels of analysis, and timescales?</p>
+              <p class="theme-details">We encourage contributions that explore what makes human-AI interactions good beyond task success or satisfaction, including agency, understanding, and meaningful engagement. We welcome new constructs and thoughtful critiques of existing ones, such as over-reliance and trust, across users, contexts, and timescales.</p>
+            </div>
+            <span class="theme-action" aria-hidden="true">Hover for More details</span>
           </article>
-          <article class="theme theme-2">
+          <article class="theme theme-2" tabindex="0" aria-labelledby="theme-2-title">
             <p class="theme-label">Theme 2</p>
-            <h3>How to measure?</h3>
-            <p>How should we translate different conceptualizations of “good” human-AI interactions into measures, and what methodological challenges and tradeoffs arise in doing so?</p>
+            <h3 id="theme-2-title">How to measure?</h3>
+            <div class="theme-copy">
+              <p class="theme-summary">How should we translate different conceptualizations of “good” human-AI interactions into measures, and what methodological challenges and tradeoffs arise in doing so?</p>
+              <p class="theme-details">We encourage work on measuring interaction quality, especially when there is no ground truth or effects unfold over time. Contributions might explore mixed methods, benchmarks, interaction data, or simulation—and how to make measures valid, robust, and practical.</p>
+            </div>
+            <span class="theme-action" aria-hidden="true">Hover for More details</span>
           </article>
         </div>
       </div>
@@ -85,23 +98,39 @@
       <div class="wrap cfp-grid">
 
         <article class="cfp-card">
-          <h2 class="cfp-head">Call for Papers</h2>
+          <h2 class="cfp-head">Call for Participation</h2>
           <div class="cfp-body">
-            <p>The CHI community has introduced myriad evaluations of human-AI interactions. There is precedent for defining a “bad” human-AI interaction (i.e., one that causes harm to the user). What makes a human-AI interaction “good” is less obvious.</p>
-            <p>Join us at the first CHI workshop on Rethinking Constructs and Measures of Human-AI Interaction Quality (HAI-Q). We welcome position papers, works-in-progress, and case studies of up to 4 pages on topics including but not limited to:</p>
-            <ul>
-              <li>Conceptual frameworks and measures of good HAI.</li>
-              <li>Reviews of theories of interaction quality from HCI, psychology, and the social sciences.</li>
-              <li>Critiques of existing constructs, such as satisfaction, trust, and reliance, and the notions of “good” they encode.</li>
-              <li>Critiques of the validity or robustness of current measurements.</li>
-              <li>Guidance and open questions in evaluation methods (e.g., validating measures without ground truth, longitudinal studies, LLM-as-a-judge, user simulation).</li>
-              <li>Creative and innovative ways to collect interaction data or make use of existing data.</li>
-              <li>Constructs and measures across different usage contexts, scales, and user populations and models.</li>
-              <li>Instantiations of good human-AI interaction in a domain you care about, such as education, health, creative work, or scientific research.</li>
-              <li>Experience reports from evaluating human-AI interactions in real-world deployments, including industry settings.</li>
-              <li>Case studies from deploying new measurements in practice, or post-mortems of failed measurements.</li>
-            </ul>
-            <p>At the workshop, you will see and be a part of 1-minute lightning talks, small-group discussions, and (optional) poster sessions. We can’t wait to see you there!</p>
+            <!-- <p>What makes a “good” human-AI interaction, and how can it be measured? Conventional AI designs reward task accuracy and user satisfaction, yet mounting evidence shows that these signals can result in harms like over-reliance and the loss of agency.</p> -->
+            <!-- <p>As AI systems begin to exceed human performance, outcome-based success becomes an increasingly shallow signal. Rather, the process of interaction—how a user thinks, learns, and collaborates with AI—demands measures of its own. But how do we measure something that has no ground truth, develops over time, and changes across contexts and scales of use? In this workshop, we aim to critically re-examine existing constructs and measures, propose new paradigms of measurement and data, and investigate creative methods to achieve these goals.</p> -->
+            <div class="cfp-panels">
+              <section class="cfp-panel cfp-panel-topics" aria-labelledby="invited-topics">
+                <h3 id="invited-topics">Invited topics</h3>
+                <ul>
+                  <li>Conceptual frameworks and measures of good HAI.</li>
+                  <li>Critiques of the validity or robustness of current measurements.</li>
+                  <li>Creative and innovative ways to collect interaction data or make use of existing data.</li>
+                  <li>Constructs and measures across different usage contexts, scales, and user populations and models.</li>
+                  <li>Case studies from deploying new measurements in practice, or post-mortems of failed measurements.</li>
+                </ul>
+              </section>
+              <section class="cfp-panel cfp-panel-formats" aria-labelledby="submission-formats">
+                <h3 id="submission-formats">Submission expectations</h3>
+                <dl class="cfp-expectations">
+                  <div>
+                    <dt>Format:</dt>
+                    <dd>Position paper, work-in-progress, or case study, up to 4 pages.</dd>
+                  </div>
+                  <div>
+                    <dt>Attendance:</dt>
+                    <dd>At least one author of each accepted paper must attend in person. Walk-in attendance is subject to availability.</dd>
+                  </div>
+                     <div>
+                    <dt>Submission:</dt>
+                    <dd> [TO BE ANNOUNCED]</dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
           </div>
         </article>
 
@@ -142,37 +171,51 @@
           <h2 class="court-heading">Our Team</h2>
           <ul class="players">
             <li class="player">
-              <img src="assets/organizers/hita-kambhamettu.jpg" alt="">
+              <a class="player-photo" href="https://hita-k.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Visit Hita Kambhamettu's profile">
+                <img src="assets/organizers/hita-kambhamettu.jpg" alt="">
+              </a>
               <a href="https://hita-k.github.io/" target="_blank" rel="noopener noreferrer">Hita Kambhamettu</a>
               <span>University of Pennsylvania</span>
             </li>
             <li class="player">
-              <img src="assets/organizers/katelyn-mei.jpg" alt="">
+              <a class="player-photo" href="https://www.katelynmei.com" target="_blank" rel="noopener noreferrer" aria-label="Visit Katelyn X. Mei's profile">
+                <img src="assets/organizers/katelyn-mei.jpg" alt="">
+              </a>
               <a href="https://www.katelynmei.com" target="_blank" rel="noopener noreferrer">Katelyn X. Mei</a>
               <span>University of Washington</span>
             </li>
             <li class="player">
-              <img src="assets/organizers/jessica-bo.jpg" alt="">
+              <a class="player-photo" href="https://jessica-bo.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Visit Jessica Y. Bo's profile">
+                <img src="assets/organizers/jessica-bo.jpg" alt="">
+              </a>
               <a href="https://jessica-bo.github.io/" target="_blank" rel="noopener noreferrer">Jessica Y. Bo</a>
               <span>University of Toronto</span>
             </li>
             <li class="player row-break">
-              <img src="assets/organizers/tae-soo-kim.jpg" alt="">
+              <a class="player-photo" href="https://taesookim.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Tae Soo Kim's profile">
+                <img src="assets/organizers/tae-soo-kim.jpg" alt="">
+              </a>
               <a href="https://taesookim.com/" target="_blank" rel="noopener noreferrer">Tae Soo Kim</a>
               <span>KAIST</span>
             </li>
             <li class="player">
-              <img src="assets/organizers/sunnie-kim.jpg" alt="">
+              <a class="player-photo" href="https://sunniesuhyoung.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Visit Sunnie S. Y. Kim's profile">
+                <img src="assets/organizers/sunnie-kim.jpg" alt="">
+              </a>
               <a href="https://sunniesuhyoung.github.io/" target="_blank" rel="noopener noreferrer">Sunnie S. Y. Kim</a>
               <span>Microsoft Research</span>
             </li>
             <li class="player">
-              <img src="assets/organizers/sherry-wu.jpg" alt="">
+              <a class="player-photo" href="https://www.cs.cmu.edu/~sherryw/" target="_blank" rel="noopener noreferrer" aria-label="Visit Sherry Tongshuang Wu's profile">
+                <img src="assets/organizers/sherry-wu.jpg" alt="">
+              </a>
               <a href="https://www.cs.cmu.edu/~sherryw/" target="_blank" rel="noopener noreferrer">Sherry Tongshuang Wu</a>
               <span>Carnegie Mellon University</span>
             </li>
             <li class="player">
-              <img src="assets/organizers/jenn-wortman-vaughan.jpg" alt="">
+              <a class="player-photo" href="https://www.jennwv.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Jennifer Wortman Vaughan's profile">
+                <img src="assets/organizers/jenn-wortman-vaughan.jpg" alt="">
+              </a>
               <a href="https://www.jennwv.com/" target="_blank" rel="noopener noreferrer">Jennifer Wortman Vaughan</a>
               <span>Microsoft Research</span>
             </li>
@@ -258,6 +301,51 @@
       });
       list.appendChild(row);
     });
+
+    // ---------- About heading: type in once it scrolls into view ----------
+    const aboutTitle = document.querySelector(".about-title");
+    const typingContent = aboutTitle?.querySelector(".typing-content");
+    if (aboutTitle && typingContent && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const walker = document.createTreeWalker(typingContent, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+      textNodes.forEach(node => {
+        const fragment = document.createDocumentFragment();
+        for (const character of node.textContent) {
+          const span = document.createElement("span");
+          span.className = "typing-char";
+          span.textContent = character;
+          fragment.appendChild(span);
+        }
+        node.replaceWith(fragment);
+      });
+
+      const characters = typingContent.querySelectorAll(".typing-char");
+      const highlightProgress = new Map();
+      typingContent.querySelectorAll("em").forEach(highlight => {
+        highlight.style.backgroundSize = "0% 100%";
+        const highlightCharacters = highlight.querySelectorAll(".typing-char");
+        highlightCharacters.forEach((character, index) => {
+          highlightProgress.set(character, (index + 1) / highlightCharacters.length);
+        });
+      });
+
+      const typingObserver = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        characters.forEach((character, index) => {
+          window.setTimeout(() => {
+            character.classList.add("is-visible");
+            const progress = highlightProgress.get(character);
+            if (progress !== undefined) {
+              character.closest("em").style.backgroundSize = `${progress * 100}% 100%`;
+            }
+          }, index * 28);
+        });
+        typingObserver.disconnect();
+      }, { threshold: 0.4 });
+      typingObserver.observe(aboutTitle);
+    }
 
     // ---------- Nav: show once the landing screen is scrolled past ----------
     const nav = document.getElementById("site-nav");
